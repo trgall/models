@@ -97,6 +97,9 @@ class User(DataClassORJSONMixin):
     provider_filter: list[str] = field(default_factory=list)
     player_filter: list[str] = field(default_factory=list)
     allow_explicit: bool = True
+    # restricted to the media that is in the library, as this user sees it: nothing else of
+    # a music provider's catalogue can be found or played, and the library can not be changed
+    library_only: bool = False
 
 
 @dataclass
